@@ -6,7 +6,7 @@
   <atom:link href="https://morgunkonstantin.github.io/ecosite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Экология как способ смотреть на реальность</description>
   <language>ru</language>
-  <lastBuildDate>Fri, 27 Nov 2026 00:18:35 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 22:10:15 +0000</lastBuildDate>
   <image>
     <url>https://morgunkonstantin.github.io/ecosite/assets/og-image.png</url>
     <title>ЭкоСознание</title>
@@ -929,6 +929,14 @@
     <description>Маленький дом — самый сильный экологический рычаг в строительстве: площадь бьёт по воплощённой и эксплуатационной энергии сразу. Почему непостроенный метр экологичнее любого материала, как проектирование делает маленькое просторным (принцип «не такого большого дома» Сары Сузанки), достаточность вместо гонки за метрами, и честные ограничения.</description>
     <category>Эссе</category>
     <pubDate>Fri, 11 Sep 2026 09:00:00 +0000</pubDate>
+  </item>
+  <item>
+    <title>Стандартная космологическая модель</title>
+    <link>https://morgunkonstantin.github.io/ecosite/essay-standard-cosmology.html</link>
+    <guid isPermaLink="true">https://morgunkonstantin.github.io/ecosite/essay-standard-cosmology.html</guid>
+    <description>Большой обзор современной космологической модели ΛCDM: из чего состоит Вселенная, шесть параметров, история от первой секунды, как модель складывалась — от Эйнштейна, Фридмана и Леметра до Planck, — и где она сегодня не сходится с данными: напряжение Хаббла, DESI, «Уэбб».</description>
+    <category>Эссе</category>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
   </item>
   <item>
     <title>Природный камень: стена, которая переживёт строителей</title>
