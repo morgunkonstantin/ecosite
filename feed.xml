@@ -6,7 +6,7 @@
   <atom:link href="https://morgunkonstantin.github.io/ecosite/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Экология как способ смотреть на реальность</description>
   <language>ru</language>
-  <lastBuildDate>Tue, 01 Dec 2026 22:10:15 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 23:51:35 +0000</lastBuildDate>
   <image>
     <url>https://morgunkonstantin.github.io/ecosite/assets/og-image.png</url>
     <title>ЭкоСознание</title>
@@ -953,6 +953,14 @@
     <description>Соломенные блоки (straw-bale) — спрессованные тюки соломы как огромные кирпичи, оштукатуренные с двух сторон: выдающаяся изоляция, счета за отопление в разы ниже, запасённый углерод, пожаробезопасность в штукатурке. Несущая «небраскинская» схема и заполнение каркаса, история с 1890-х, и главный враг — вода.</description>
     <category>Эссе</category>
     <pubDate>Fri, 11 Sep 2026 09:00:00 +0000</pubDate>
+  </item>
+  <item>
+    <title>Десять астрономических открытий</title>
+    <link>https://morgunkonstantin.github.io/ecosite/essay-ten-discoveries.html</link>
+    <guid isPermaLink="true">https://morgunkonstantin.github.io/ecosite/essay-ten-discoveries.html</guid>
+    <description>Десять астрономических открытий, которые меняли картину мира: от спутников Юпитера и параллакса до пульсаров, экзопланет и ускоренного расширения — кто, как и почему, с поправками к популярным пересказам.</description>
+    <category>Эссе</category>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
   </item>
   <item>
     <title>Крошечный дом на колёсах (tiny house): жильё без фундамента</title>
