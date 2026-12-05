@@ -22,7 +22,8 @@ SUBSECTIONS = {"section-compost.html", "section-construction.html",
                "section-humanities.html", "section-natural-sciences.html"}
 # Большие обзоры с навигационной картой в начале статьи.
 OVERVIEWS = ["essay-psychology-basics.html", "essay-psychology-history.html",
-             "essay-sociology-basics.html", "essay-knowledge-web.html"]
+             "essay-sociology-basics.html", "essay-knowledge-web.html",
+             "essay-standard-cosmology.html", "essay-ten-discoveries.html"]
 
 # Короткое описание цикла для карты; ключ — id цикла из build/sections.json.
 SERIES_ABOUT = {
@@ -114,7 +115,8 @@ def build_block():
              "то эссе — экспедиция в конкретное место."),
         cell(overviews[0] if overviews else "contents.html", "Тексты",
              "Большие обзоры <em>(%d)</em>" % len(overviews),
-             "Путеводители по целой дисциплине — психологии, социологии, истории знания. "
+             "Путеводители по целой дисциплине — психологии, социологии, истории знания, "
+             "космологии и астрономии. "
              "В начале каждого — кликабельная карта, по которой можно прыгать к нужной главе "
              "и возвращаться обратно."),
     ]
