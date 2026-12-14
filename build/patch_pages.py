@@ -15,15 +15,25 @@ import re
 import sys
 import glob
 
-SITE = "https://morgunkonstantin.github.io/ecosite"
+SITE = "https://morgunkonstantin.github.io/ecology-v2"
 MARK = "ECO:MANAGED"
 
 FONTS = ("https://fonts.googleapis.com/css2?"
          "family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400"
-         "&family=Jost:wght@300;400;500&display=swap")
+         "&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+
+
+def ver(path):
+    """короткий хеш файла: ?v=… в ссылке заставляет браузер взять свежую копию"""
+    import hashlib
+    return hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
+
+
+CSS_V = ver("assets/site.css")
+JS_V = ver("assets/global.js")
 
 with open("build/pages.json", encoding="utf-8") as fh:
     META = json.load(fh)
@@ -108,11 +118,21 @@ def esc(text):
 
 # ── блоки, которые вставляем в <head> ────────────────────────────────
 
-def build_head(fname, info):
+DEFAULT_OG_IMAGE = "assets/og-image.png"
+DEFAULT_OG_ALT = "ЭкоСознание — экология как способ смотреть на реальность"
+
+
+def build_head(fname, info, has_twitter_card=False):
     url = "%s/%s" % (SITE, "" if fname == "index.html" else fname)
     title = info["title"]
     desc = info["description"]
     kind = info["kind"]
+    # Своя картинка превью для соцсетей: "og_image" в pages.json (путь от
+    # корня сайта, строго 1200×630) и "og_image_alt". Иначе — общая заставка.
+    og_image = "%s/%s" % (SITE, info.get("og_image", DEFAULT_OG_IMAGE))
+    og_alt = info.get("og_image_alt", DEFAULT_OG_ALT)
+    twitter_card = ('  <meta name="twitter:card" content="summary_large_image">\n'
+                    if info.get("og_image") and not has_twitter_card else "")
 
     ld = {
         "@context": "https://schema.org",
@@ -131,6 +151,8 @@ def build_head(fname, info):
         ld["name"] = "ЭкоСознание"
     if info.get("date"):
         ld["datePublished"] = info["date"]
+    if info.get("og_image"):
+        ld["image"] = og_image
     if kind == "article":
         ld["author"] = {"@type": "Organization", "name": "ЭкоСознание"}
         ld["articleSection"] = info.get("section_title", "")
@@ -149,22 +171,23 @@ def build_head(fname, info):
 {noindex}  <link rel="canonical" href="{url}">
   <meta property="og:url" content="{url}">
   <meta property="og:site_name" content="ЭкоСознание">
-  <meta property="og:image" content="{site}/assets/og-image.png">
+  <meta property="og:image" content="{og_image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ЭкоСознание — экология как способ смотреть на реальность">
-  <meta name="twitter:image" content="{site}/assets/og-image.png">
+  <meta property="og:image:alt" content="{og_alt}">
+{twitter_card}  <meta name="twitter:image" content="{og_image}">
   <meta name="theme-color" content="#faf6ef">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="ЭкоСознание — RSS" href="feed.xml">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v={css_v}">
   <script type="application/ld+json">{ld}</script>
   <script type="application/ld+json">{bc}</script>
 <!-- /{mark}:head -->
 """.format(mark=MARK, url=url, site=SITE, noindex=noindex,
+           og_image=og_image, og_alt=esc(og_alt), css_v=CSS_V, twitter_card=twitter_card,
            ld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")),
            bc=json.dumps(breadcrumb, ensure_ascii=False, separators=(",", ":")))
 
@@ -183,6 +206,13 @@ def patch(fname):
     s = re.sub(r"\n?<!-- %s:js -->.*?<!-- /%s:js -->" % (MARK, MARK), "", s, flags=re.S)
     s = re.sub(r'\s*<a class="skip-link"[^>]*>.*?</a>', "", s, flags=re.S)
     s = re.sub(r"<!-- %s:breadcrumb -->.*?<!-- /%s:breadcrumb -->\n?" % (MARK, MARK), "", s, flags=re.S)
+
+    # 1a. Старые картинки превью вне управляемого блока (например,
+    #     ecosoznanie.ru/og-image.jpg): соцсети берут первую, а правильную
+    #     ставит блок head ниже.
+    s, n = re.subn(r'[ \t]*<meta (?:property="og:image(?::[a-z]+)?"|name="twitter:image")[^>]*>\n', "", s)
+    if n:
+        log.append("old og:image")
 
     # 2. Заголовок и описание
     if info.get("title_fix"):
@@ -209,7 +239,7 @@ def patch(fname):
                       "replace('no-js','js');</script>", 1)
 
     # 6. Управляемый блок в <head>
-    s = s.replace("</head>", build_head(fname, info) + "</head>", 1)
+    s = s.replace("</head>", build_head(fname, info, "twitter:card" in s) + "</head>", 1)
 
     # 7. skip-link сразу после <body>
     s = re.sub(r"(<body[^>]*>)",
@@ -242,8 +272,8 @@ def patch(fname):
     s = re.sub(r"<script(?![^>]*src)[^>]*>(.*?)</script>", drop, s, flags=re.S)
     s = re.sub(r"\n{3,}", "\n\n", s)
 
-    tag = ('\n<!-- %s:js -->\n<script src="assets/global.js" defer></script>\n'
-           '<!-- /%s:js -->' % (MARK, MARK))
+    tag = ('\n<!-- %s:js -->\n<script src="assets/global.js?v=%s" defer></script>\n'
+           '<!-- /%s:js -->' % (MARK, JS_V, MARK))
     s = s.replace("</body>", tag + "\n</body>", 1)
 
     if s != src:

@@ -19,7 +19,8 @@ SERIES = json.load(open("build/sections.json", encoding="utf-8")).get("series", 
 
 # Подразделы: живут внутри основных разделов, отдельной строкой в меню не выводятся.
 SUBSECTIONS = {"section-compost.html", "section-construction.html",
-               "section-humanities.html", "section-natural-sciences.html"}
+               "section-humanities.html", "section-natural-sciences.html",
+               "section-psychology-schools.html", "section-ecopsychology.html"}
 # Большие обзоры с навигационной картой в начале статьи.
 OVERVIEWS = ["essay-psychology-basics.html", "essay-psychology-history.html",
              "essay-sociology-basics.html", "essay-knowledge-web.html",
@@ -81,6 +82,8 @@ def build_block():
     rubric_n = sum(count(p) for p in ("number-", "place-", "thing-", "term-"))
     revisions = count("revision-")
     overviews = [fn for fn in OVERVIEWS if fn in PAGES and live(fn)]
+    maps = sorted((fn for fn in PAGES if fn.startswith("map-") and live(fn)),
+                  key=lambda fn: fn != "map-philosophy.html")
     terms = count_in("glossary.html", r'class="term-card"')
     names = count_in("thinkers.html", r'class="pl-item"')
     trails = count_in("paths.html", r'<h2>')
@@ -105,7 +108,8 @@ def build_block():
         cell("index.html#sections", "Основа",
              "Разделы <em>(%d + %d)</em>" % (main_n, sub),
              "%d %s жизни — от философии до путешествий — и %d %s внутри них: "
-             "компост, строительство, гуманитарные и естественные науки. "
+             "компост, строительство, гуманитарные и естественные науки, направления психологии "
+             "и экопсихология. "
              "На странице раздела — темы, практики, честный взгляд и список материалов."
              % (main_n, plural(main_n, "сфера", "сферы", "сфер"),
                 sub, plural(sub, "подраздел", "подраздела", "подразделов"))),
@@ -139,6 +143,9 @@ def build_block():
         cell("thinkers.html", "Язык", "Указатель имён <em>(%d)</em>" % names,
              "Мыслители, на которых сайт опирается и с которыми спорит, — "
              "и все тексты, где они появляются."),
+        cell(maps[0] if maps else "contents.html", "Навигация", "Карты споров <em>(%d)</em>" % len(maps),
+             "Интерактивные карты мыслителей: главные тезисы и дуги согласия и спора — "
+             "история философии, экологическая мысль, социология и психология, споры об экономическом росте и об энергии."),
         cell("paths.html", "Навигация", "Тропы чтения <em>(%d)</em>" % trails,
              "Кураторские маршруты через разные разделы: с чего начать, как считать, "
              "где мы ошибались, если вы не согласны."),
